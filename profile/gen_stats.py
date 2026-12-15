@@ -1,9 +1,6 @@
 """Gera os cards de atividade com dados reais da conta (inclui repositórios privados).
 
-Roda no GitHub Actions todo dia. Precisa da variável GH_TOKEN com um token pessoal
-(classic) com escopos `repo` e `read:user` — é ele que enxerga os repositórios privados.
-
-Uso local sem token (só para testar o visual):  python profile/gen_stats.py --mock profile/mock.json
+Requer GH_TOKEN: token pessoal (classic) com escopos `repo` e `read:user`.
 """
 import json
 import os
@@ -17,9 +14,9 @@ from theme import BORDER, CYAN, GREEN, MONO, MUTED, PANEL, SANS, TEXT, VIOLET, s
 OUT = Path(__file__).parent
 USER = os.environ.get("GH_USER", "dutrapedro06")
 
-# Forks que contam como projeto seu (você programou de verdade neles)
+# Forks em que programei de verdade (contam como projeto meu)
 INCLUDE_FORKS = {"LegixTech", "krilltech", "Rede-De-Computadores"}
-# Repositórios de outras pessoas em que você programa e que entram nas linguagens
+# Repos de outras pessoas em que programo (entram nas linguagens)
 EXTRA_REPOS = {"LucasRD3105/Akto"}
 # Linguagens que só fazem barulho no gráfico
 IGNORED_LANGS = {"Jupyter Notebook", "TeX", "Monkey C", "M4", "HTML", "CSS", "SCSS", "Dockerfile", "Shell", "Makefile",
@@ -75,7 +72,7 @@ def collect(token):
         commits += c["totalCommitContributions"]
         prs += c["totalPullRequestContributions"]
 
-    # repos = só os seus (igual ao contador do perfil, forks incluídos)
+    # repos = só os meus (igual ao contador do perfil, forks incluídos)
     # linguagens = média entre os projetos, cada repo pesa igual (um repo enorme não domina)
     shares, colors, repos, n_proj, cursor = {}, {}, 0, 0, None
     while True:

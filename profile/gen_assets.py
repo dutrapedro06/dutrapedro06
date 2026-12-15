@@ -1,7 +1,6 @@
 """Gera os SVGs estáticos do perfil (banner, títulos, cards).
 
 Uso: python profile/gen_assets.py   (gera tudo dentro de profile/)
-Para mudar um texto, edite os dados abaixo e rode de novo.
 """
 from pathlib import Path
 
@@ -44,7 +43,6 @@ def header():
                 vals.append(wfull)
             else:
                 vals.append(0)
-        # corrige: em d volta a 0
         typer.append(
             f'<clipPath id="ty{i}"><rect x="96" y="226" height="34" width="0">'
             f'<animate attributeName="width" dur="{total}s" repeatCount="indefinite" calcMode="linear" '
